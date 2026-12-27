@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrance study · Asadullah Mansoor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e5;color:#172e29;font:17px/1.5 system-ui,sans-serif}main,footer,header{max-width:1000px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;border-bottom:1px solid #a5b1a2}a{color:#135c4e}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.055em;max-width:12ch;margin:.4em 0 .2em}p{max-width:60ch}.lab{display:grid;grid-template-columns:1fr 1.2fr;margin:34px 0;border:1px solid #8b9d8f}form,article{padding:clamp(18px,4vw,42px)}article{background:#183d32;color:#f9f5e9}select{display:block;margin:10px 0 20px;padding:12px;width:100%;font:inherit;background:#fffaf1;color:#172e29;border:1px solid #667d6e}h2{font-size:2rem;margin-top:0}small{font:700 .78rem/1.4 monospace;letter-spacing:.06em}output{font-size:1.35rem;display:block;margin:14px 0}footer{border-top:1px solid #a5b1a2}input{width:18px;height:18px;vertical-align:middle}@media(max-width:640px){.lab{grid-template-columns:1fr}}
+</style>
+<header><strong>Asadullah Mansoor</strong><a href="https://github.com/AsadullahMansoor">GitHub profile</a></header>
+<main><h1>Can I get inside?</h1><p>A place listing can mention a wheelchair entrance without saying whether it is accessible. Try three versions of a fictional venue record and see what a visitor would hear.</p>
+<section class="lab" aria-label="Interactive entrance record"><form><h2>Venue record</h2><label for="state">Entrance accessibility</label><select id="state"><option value="yes">Confirmed accessible</option><option value="no">Confirmed inaccessible</option><option value="unknown">No information recorded</option></select><label><input id="context" type="checkbox" checked> Include the recorded state</label></form>
+<article aria-live="polite"><small>VISITOR PREVIEW · FIELD MUSEUM (FICTIONAL)</small><output id="preview"></output><p id="finding"></p></article></section>
+<h2>What to test</h2><p>Switch between the two confirmed states with the checkbox cleared. Both records produce the same label. Restore the state, then try the missing value. A visitor should be able to distinguish all three outcomes.</p>
+<p>This example grew out of my work documenting Google Maps accessibility signals for Lusor. <a href="https://github.com/lusor-ai/lusor/pull/118">Read the contribution and maintainer verification</a>.</p></main>
+<footer><a href="https://asadullah-site.vercel.app/">More projects by Asadullah</a></footer>
+<script>
+const descriptions = {yes:'The entrance is wheelchair accessible.',no:'The entrance is not wheelchair accessible.',unknown:'Wheelchair access at the entrance is unconfirmed.'};
+function render(){
+  const state=document.querySelector('#state').value;
+  const contextual=document.querySelector('#context').checked;
+  document.querySelector('#preview').textContent=contextual ? descriptions[state] : 'Wheelchair entrance';
+  document.querySelector('#finding').textContent=contextual ? 'The description reports the entrance record only. Check lifts and restrooms separately.' : 'This label names the facility. A visitor still needs its access status.';
+}
+document.querySelector('form').addEventListener('change',render);
+render();
+</script></html>
